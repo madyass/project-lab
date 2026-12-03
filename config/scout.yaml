@@ -1,0 +1,50 @@
+model: claude-sonnet-4-6
+max_ideas: 8
+
+arxiv_categories:
+  - cs.AI
+  - cs.LG
+  - cs.CL
+  - cs.RO
+  - cs.CR
+  - cs.DS
+
+keywords:
+  - LLM agents
+  - multi-agent
+  - prompt injection
+  - jailbreak
+  - adversarial
+  - vision language action
+  - VLA
+  - robot learning
+  - manipulation
+  - diffusion model
+  - flow matching
+  - speculative decoding
+  - retrieval augmented
+  - RAG
+  - algorithm optimization
+  - graph neural
+  - reinforcement learning
+
+watched_repos:
+  - huggingface/transformers
+  - openai/openai-python
+  - microsoft/autogen
+  - langchain-ai/langchain
+  - run-llama/llama_index
+  - ros2/ros2
+  - vllm-project/vllm
+  - ggerganov/llama.cpp
+  - facebookresearch/faiss
+
+trending_topics:
+  - ai-agents
+  - llm
+  - robotics
+  - generative-ai
+  - prompt-injection
+
+lookback_days: 7
+issue_lookback_days: 14

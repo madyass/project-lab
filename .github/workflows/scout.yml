@@ -1,0 +1,42 @@
+name: Weekly Idea Scout
+
+on:
+  schedule:
+    # Every Sunday at 15:00 UTC (18:00 Istanbul / UTC+3)
+    - cron: "0 15 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    env:
+      REPO: madyass/project-lab
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --extra dev
+
+      - name: Run scout
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: uv run python -m scout.main
+
+      - name: Commit scout state and digest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add scout/state/seen.json digests/
+          git diff --staged --quiet || git commit -m "chore: scout state $(date -u +%Y-%m-%d)"
+          git push
